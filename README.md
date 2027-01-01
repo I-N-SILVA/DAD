@@ -1,266 +1,122 @@
-# X Content Creation RAG System
+<div align="center">
 
-An intelligent, automated content creation system for X (Twitter) powered by RAG (Retrieval-Augmented Generation), browser automation, and AI.
+# DAD: X Content RAG Studio
 
-## ✨ Features
+**Local-first X (Twitter) content engine powered by ChromaDB voice retrieval, Playwright research agents, FastAPI, and Next.js.**
 
-### Core Capabilities
-- **RAG-Powered Content Generation**: Leverages your past tweets, writing samples, and curated content to generate on-brand tweets
-- **Intelligent Scraping**: Monitors trending topics, competitor accounts, and news sources
-- **Browser Automation**: Automatically researches content, extracts insights, and manages web tasks
-- **Smart Scheduling**: Posts content at optimal times based on your engagement history
-- **X/Twitter Integration**: Direct posting, engagement tracking, and social listening
-- **Privacy-First**: All data stored locally with secure API key management
-- **Web Dashboard**: Review, approve, and manage all automated content
+<p>
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#why-local-rag">Why Local RAG?</a> ·
+  <a href="#workflows">Workflows</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="NEW_FEATURES.md">Advanced Features</a>
+</p>
 
-### 🚀 NEW Advanced Features
-- **📊 Performance Analytics**: AI-powered insights into what content works best
-- **🎯 Tweet Scoring**: Predict engagement before posting (0-100 score with recommendations)
-- **🤖 Smart Queue with ML**: Auto-schedule tweets at optimal times based on your history
-- **🕵️ Competitor Intelligence**: Deep analysis of competitor accounts + content gap identification
-- **💬 Engagement Automation**: AI-powered replies and relationship building (with safety filters)
-- **🎨 Visual Content Generation**: Auto-generate quote cards, stats visuals, and thread previews
-- **🔔 Smart Notifications**: Mac notifications + email reports for trends, engagement, and performance
-- **📈 Comprehensive Tracking**: SQLite database tracking all tweets, analytics, and interactions
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=next.js" alt="Next.js 14">
+  <img src="https://img.shields.io/badge/Vector%20DB-ChromaDB-ff6f00?style=flat-square" alt="ChromaDB">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
+</p>
 
-**👉 See [NEW_FEATURES.md](NEW_FEATURES.md) for detailed documentation of all advanced features!**
+</div>
 
-## Architecture
+---
 
-```
-x-content-rag/
-├── backend/                    # FastAPI backend
-│   ├── api/                   # API endpoints
-│   ├── core/                  # Core business logic
-│   ├── models/                # Database models
-│   └── services/              # Business services
-├── rag/                       # RAG system
-│   ├── embeddings/            # Embedding generation
-│   ├── indexing/              # Content indexing
-│   ├── retrieval/             # Semantic search
-│   └── vectorstore/           # ChromaDB interface
-├── automation/                # Automation engine
-│   ├── browser/               # Playwright automation
-│   ├── schedulers/            # APScheduler jobs
-│   └── workflows/             # Workflow definitions
-├── content/                   # Content generation
-│   ├── generation/            # AI content generation
-│   ├── analysis/              # Performance analysis
-│   └── style/                 # Style matching
-├── integrations/              # External integrations
-│   ├── twitter/               # X/Twitter API
-│   ├── scraping/              # Web scraping
-│   └── claude/                # Claude API
-├── dashboard/                 # Streamlit UI
-├── data/                      # Local data storage
-│   ├── knowledge_base/        # RAG documents
-│   ├── databases/             # SQLite databases
-│   └── logs/                  # Application logs
-└── config/                    # Configuration files
-```
+## Why Local RAG?
 
-## Installation
+Generic AI tweet generators sound like generic AI because they prompt a model cold without your real writing archive or live research. **DAD** indexes your actual X archive and research notes into a local **ChromaDB** vector store, dispatches **Playwright** browser agents to read live sources, scores drafts against historical engagement patterns, and queues everything in a **Next.js 14** approval studio before a single post touches your account.
 
-### Prerequisites
+| | DAD (Local RAG Studio) | Cloud "AI Tweet Writer" SaaS |
+| :--- | :--- | :--- |
+| **Voice fidelity** | Retrieves your real past posts & notes via ChromaDB embeddings | Generic few-shot prompt templates |
+| **Live research** | Headless Playwright agents read & index target URLs locally | Hallucinates or relies on stale training data |
+| **Data ownership** | 100% local SQLite + ChromaDB (`data/`), BYO Claude/X keys | $49+/mo subscription locking your archive |
+| **Outbound safety** | Approval queue + pre-post engagement scoring (0-100) | Blind auto-posting |
 
-- Python 3.10+
-- macOS (optimized for Mac)
-- API Keys:
-  - Anthropic Claude API key
-  - X/Twitter API credentials (optional)
+## Quickstart
 
-### Setup
+### 1. Backend & RAG Engine (FastAPI + ChromaDB + Playwright)
 
-1. Clone the repository:
 ```bash
-git clone <repo-url>
+git clone https://github.com/I-N-SILVA/DAD.git
 cd DAD
-```
 
-2. Create virtual environment:
-```bash
 python3 -m venv venv
 source venv/bin/activate
-```
-
-3. Install dependencies:
-```bash
 pip install -r requirements.txt
 playwright install chromium
-```
 
-4. Configure the system:
-```bash
 cp config/config.example.yaml config/config.yaml
-# Edit config/config.yaml with your API keys and preferences
-```
+# Add your ANTHROPIC_API_KEY (and optional X API credentials) to config/config.yaml
 
-5. Initialize the database and RAG system:
-```bash
 python scripts/init_system.py
+python -m backend.main
 ```
 
-6. (Optional) Import your X archive:
+The REST API and Swagger docs start at `http://localhost:8000/docs`.
+
+### 2. Web Studio (Next.js 14 + Tailwind + Recharts)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` for the full approval queue, analytics charts, competitor gap radar, and visual card generator. *(Prefer a lightweight Python ops panel? Run `streamlit run dashboard/app.py` on `:8501`.)*
+
+### 3. Optional: Seed Your Real Voice from Your X Archive
+
 ```bash
 python scripts/import_twitter_archive.py --archive-path /path/to/twitter-archive.zip
 ```
 
-## Usage
+## What Is Inside
 
-### Start the Backend Server
-
-```bash
-python -m backend.main
-```
-
-The API will be available at `http://localhost:8000`
-
-### Launch the Dashboard
-
-```bash
-streamlit run dashboard/app.py
-```
-
-The dashboard will open at `http://localhost:8501`
-
-### Run Automated Workflows
-
-The system automatically runs scheduled tasks when the backend is running:
-- Morning content briefing (8:00 AM)
-- Trending topics check (every 2 hours)
-- Tweet generation (twice daily)
-- Performance reports (weekly)
-
-### Manual Operations
-
-```bash
-# Generate tweet ideas manually
-python scripts/generate_tweets.py --topic "AI trends"
-
-# Run browser research workflow
-python scripts/research_workflow.py --urls urls.txt
-
-# Monitor competitors
-python scripts/competitor_analysis.py
-```
-
-## Configuration
-
-Edit `config/config.yaml` to customize:
-
-- **API Keys**: Claude, X/Twitter credentials
-- **Scheduling**: Cron expressions for automation
-- **Content Preferences**: Niches, topics, hashtags
-- **Browser Automation**: Target sites, scraping rules
-- **RAG Settings**: Embedding model, retrieval parameters
-- **Posting Rules**: Auto-post vs. approval required
+- **Voice-matched RAG (`rag/`):** `sentence-transformers` + `ChromaDB` semantic retrieval pulls your sharpest historical hooks and domain notes into every Claude generation pass.
+- **Autonomous browser research (`automation/`):** Playwright workflows scrape target URLs, RSS feeds, and competitor timelines into structured research briefs.
+- **Pre-post scoring & ML timing (`content/`):** Scores drafts `0-100` against your historical engagement curve and schedules slots via `APScheduler`.
+- **Competitor content-gap analysis:** Tracks target accounts in SQLite and highlights high-performing topics you have not covered yet.
+- **Approval-first web studio (`frontend/`):** Next.js 14 + Radix UI + Recharts interface for reviewing, editing, generating quote/stat cards, and scheduling threads.
+- **macOS background daemon (`scripts/install_service.py`):** Optional `launchd` service for morning 8:00 AM content briefings and 2-hour trend sweeps.
 
 ## Workflows
 
-### 1. Morning Content Briefing
-Scrapes news, analyzes trends, generates tweet ideas
+Run any automation job on demand from the CLI:
+
 ```bash
+# Morning trend + news briefing -> draft queue
 python -m automation.workflows.morning_briefing
-```
 
-### 2. Browser Research Agent
-Researches URLs, extracts insights, updates knowledge base
-```bash
-python -m automation.workflows.research_agent --urls "url1,url2,url3"
-```
+# Deep-read specific URLs with Playwright and index insights into ChromaDB
+python -m automation.workflows.research_agent --urls "https://example.com/post-1,https://example.com/post-2"
 
-### 3. Competitor Intelligence
-Monitors accounts, identifies content gaps, suggests topics
-```bash
+# Scan competitor timelines for content gaps
 python -m automation.workflows.competitor_intel
+
+# Generate voice-matched drafts on a specific topic
+python scripts/generate_tweets.py --topic "local-first AI agents"
 ```
 
-## Mac Background Service
+## Architecture
 
-To run as a background service on Mac:
-
-```bash
-# Install as LaunchAgent
-python scripts/install_service.py
-
-# Start service
-launchctl load ~/Library/LaunchAgents/com.xcontentrag.plist
-
-# Stop service
-launchctl unload ~/Library/LaunchAgents/com.xcontentrag.plist
+```text
+DAD/
+├── frontend/        Next.js 14 + TypeScript + Tailwind + Radix UI + Recharts studio (:3000)
+├── backend/         FastAPI REST server, SQLAlchemy models, Pydantic schemas (:8000)
+├── rag/             Sentence-Transformers embeddings, document chunker, ChromaDB retriever
+├── automation/      Playwright research agents, APScheduler cron jobs, workflow runners
+├── content/         Claude generation pipeline, style matcher, 0-100 engagement scorer
+├── integrations/    Tweepy X API client, Anthropic client, RSS/web scrapers
+├── dashboard/       Optional Streamlit quick-ops dashboard (:8501)
+├── scripts/         System init, X archive importer, launchd service installer
+└── config/          config.example.yaml (real keys stay gitignored in config.yaml)
 ```
 
-## API Documentation
-
-Once the backend is running, visit:
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-
-## Development
-
-### Project Structure
-
-- `backend/`: FastAPI application with REST endpoints
-- `rag/`: RAG implementation with ChromaDB
-- `automation/`: Browser automation and scheduling
-- `content/`: Content generation and analysis
-- `integrations/`: External API integrations
-- `dashboard/`: Streamlit web interface
-- `scripts/`: Utility scripts
-
-### Adding New Workflows
-
-1. Create workflow file in `automation/workflows/`
-2. Define workflow class inheriting from `BaseWorkflow`
-3. Register in `automation/schedulers/scheduler.py`
-4. Add configuration in `config/config.yaml`
-
-### Extending the RAG System
-
-1. Add documents to `data/knowledge_base/`
-2. Run indexing: `python scripts/index_documents.py`
-3. Query via API or dashboard
-
-## Security
-
-- API keys stored in `config/config.yaml` (gitignored)
-- Use environment variables for sensitive data
-- All data stored locally (no cloud dependencies)
-- Rate limiting on API endpoints
-- Input validation and sanitization
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Playwright browser not found**
-   ```bash
-   playwright install chromium
-   ```
-
-2. **ChromaDB persistence error**
-   ```bash
-   rm -rf data/vectorstore/chroma/
-   python scripts/init_system.py
-   ```
-
-3. **Import error**
-   Ensure virtual environment is activated:
-   ```bash
-   source venv/bin/activate
-   ```
-
-## Contributing
-
-This is a personal project, but suggestions welcome!
+Deep-dive docs: [QUICKSTART.md](QUICKSTART.md) · [NEW_FEATURES.md](NEW_FEATURES.md) · [DEVELOPMENT.md](DEVELOPMENT.md)
 
 ## License
 
-MIT License
-
-## Acknowledgments
-
-- Anthropic Claude for AI generation
-- ChromaDB for vector storage
-- Playwright for browser automation
-- FastAPI for backend framework
+MIT. See [LICENSE](LICENSE). Bookmarking for your own content pipeline? Drop a star at the top right so you can find it later.
